@@ -88,6 +88,17 @@ const openFacets = action => {
 	})
 }
 
+const openEitriApp = async slug => {
+	const appSlug = String(slug || '').trim()
+	if (!appSlug) return
+
+	try {
+		await Eitri.nativeNavigation.open({ slug: appSlug })
+	} catch (e) {
+		console.error(`Erro ao abrir o Eitri App ${appSlug}`, e)
+	}
+}
+
 export const processActions = sliderData => {
 	if (sliderData.mktTag) {
 		TrackingService.selectPromotionEvent({
@@ -125,6 +136,10 @@ export const processActions = sliderData => {
 			break
 		case 'facets':
 			openFacets(action)
+			break
+		case 'openEitriApp':
+			openEitriApp(action.value)
+			break
 		default:
 			console.log(`Unknown action type: ${action.type}`)
 	}

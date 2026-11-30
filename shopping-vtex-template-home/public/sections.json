@@ -51,7 +51,8 @@
 											"Abrir Landing Page (nome da landing page)",
 											"Abrir Seller (id do seller)",
 											"Abrir Marca",
-											"Abrir Facets"
+											"Abrir Facets",
+											"Abrir Eitri App (slug do app)"
 										],
 										"enum": [
 											"none",
@@ -63,7 +64,8 @@
 											"page",
 											"seller",
 											"brand",
-											"facets"
+											"facets",
+											"openEitriApp"
 										],
 										"default": "none"
 									},
