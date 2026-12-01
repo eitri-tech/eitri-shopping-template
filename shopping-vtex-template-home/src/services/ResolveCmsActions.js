@@ -72,11 +72,22 @@ const openBrand = action => {
 	})
 }
 
-const openLink = link => {
-	Eitri.openBrowser({
-		url: link,
-		inApp: true
-	})
+const openLink = async link => {
+	if (!link) return
+
+	try {
+		await Eitri.webFlow.start({
+			startUrl: link,
+			stopPattern: '/eitri-webflow-never-stop',
+			allowedDomains: ['*']
+		})
+	} catch (e) {
+		console.error('openLink: erro ao abrir no webFlow', e)
+		Eitri.openBrowser({
+			url: link,
+			inApp: true
+		})
+	}
 }
 
 const openFacets = action => {
