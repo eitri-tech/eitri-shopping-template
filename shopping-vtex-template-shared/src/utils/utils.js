@@ -135,3 +135,25 @@ export const getShippingEstimate = sla => {
 
 	return date
 }
+
+/**
+ * Devolve a URL da imagem no tamanho original, sem os parâmetros de tamanho da VTEX.
+ * - Path: `/ids/155472-500-auto/foto.jpg` vira `/ids/155472/foto.jpg`
+ * - Query: remove `width`, `height` e `aspect`; mantém o restante (ex.: `v`, o cache buster)
+ * Qualquer valor que não seja uma string não vazia vira ''.
+ */
+export const getOriginalImageUrl = url => {
+	if (typeof url !== 'string' || !url) return ''
+
+	const queryStart = url.indexOf('?')
+	const path = queryStart === -1 ? url : url.slice(0, queryStart)
+	const base = path.replace(/(\/ids\/\d+)-(?:\d+|auto)?-(?:\d+|auto)?(?=\/)/, '$1')
+	if (queryStart === -1) return base
+
+	const keptParams = url
+		.slice(queryStart + 1)
+		.split('&')
+		.filter(param => param && !/^(?:width|height|aspect)(?:=|$)/i.test(param))
+
+	return keptParams.length ? `${base}?${keptParams.join('&')}` : base
+}

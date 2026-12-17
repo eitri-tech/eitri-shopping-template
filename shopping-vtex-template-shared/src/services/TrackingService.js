@@ -1,5 +1,6 @@
 import Eitri from 'eitri-bifrost'
 import { Vtex } from 'eitri-shopping-vtex-shared'
+import { getOriginalImageUrl } from '../utils/utils'
 
 export default class TrackingService {
 	static _logInTerminal = (...args) => {
@@ -163,7 +164,7 @@ export default class TrackingService {
 		this.inngageEvent('add_to_cart', {
 			currency: 'BRL',
 			id: info.id,
-			item_image_url: info.imageUrl,
+			item_image_url: getOriginalImageUrl(info.imageUrl),
 			item_name: info.name,
 			item_url: info.url,
 			price: info.price,
@@ -380,7 +381,7 @@ export default class TrackingService {
 				currency: 'BRL',
 				item_category: info.category,
 				item_id: info.id,
-				item_image_url: info.imageUrl,
+				item_image_url: getOriginalImageUrl(info.imageUrl),
 				item_name: info.name,
 				item_url: info.url,
 				price: info.price
@@ -703,7 +704,7 @@ export default class TrackingService {
 				item_brand: info.brand,
 				item_category: info.category,
 				item_id: info.id,
-				item_image_url: info.imageUrl,
+				item_image_url: getOriginalImageUrl(info.imageUrl),
 				item_name: info.name,
 				item_price: info.price,
 				item_url: info.url
